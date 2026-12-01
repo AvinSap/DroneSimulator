@@ -1,0 +1,75 @@
+.landing { max-width: 1180px; margin: 0 auto; padding: 0 32px 40px; }
+
+/* ---------- nav ---------- */
+.landing-nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.landing-brand { font-size: 28px; line-height: 1; }
+
+/* ---------- hero ---------- */
+.landing-hero {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center;
+  padding: 48px 0 40px;
+}
+.eyebrow {
+  margin: 0 0 12px; color: var(--semo-red); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.14em; font-size: 14px;
+}
+.landing-hero h1 { font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; }
+.landing-hero .accent { color: var(--semo-red); }
+.hero-sub { color: var(--muted); font-size: 18px; margin: 18px 0 28px; max-width: 540px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn.big { padding: 13px 28px; font-size: 16px; }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.hero-art { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+
+/* ---------- highlights ---------- */
+.highlights {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  padding: 24px; border-radius: 16px; background: var(--card);
+}
+.highlight { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.highlight-value { font-size: 36px; font-weight: 900; color: var(--semo-red); line-height: 1.1; }
+.highlight-label { color: var(--muted); font-size: 14px; }
+
+/* ---------- sections ---------- */
+.landing-section { padding-top: 56px; }
+.landing-section h2 { font-size: 30px; margin-bottom: 20px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.feature-icon { display: block; margin-bottom: 10px; color: var(--semo-red); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.step-number {
+  display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--semo-red); color: #fff; font-weight: 900; margin-bottom: 12px;
+}
+
+/* ---------- scenario cards ---------- */
+.scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.scenario-card {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  border: 1px solid transparent; cursor: pointer; transition: border-color 0.15s, transform 0.15s;
+}
+.scenario-card:hover { border-color: var(--semo-red); transform: translateY(-3px); }
+.scenario-card-icon { display: inline-flex; color: var(--semo-red); }
+.scenario-card-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.scenario-card h3 { margin: 0; }
+.scenario-card p { font-size: 14px; color: var(--muted); }
+.scenario-card-cta { margin-top: auto; padding-top: 6px; color: var(--semo-red); font-weight: 700; }
+
+/* ---------- closing call to action ---------- */
+.landing-cta {
+  margin-top: 56px; padding: 40px; border-radius: 18px; text-align: center;
+  background: linear-gradient(135deg, var(--red-active), var(--semo-red));
+  display: flex; flex-direction: column; align-items: center; gap: 18px;
+}
+.landing-cta h2 { font-size: 30px; }
+.landing-cta .btn.primary { background: #fff; color: var(--semo-red); }
+
+.landing-footer { text-align: center; color: var(--muted); font-size: 13px; padding-top: 32px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .landing-hero { grid-template-columns: 1fr; }
+  .landing-hero h1 { font-size: 38px; }
+  .highlights { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .steps { grid-template-columns: 1fr; }
+}

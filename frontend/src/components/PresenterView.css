@@ -1,0 +1,47 @@
+.presenter {
+  position: fixed; inset: 0; z-index: 100; background: #0d0d0d;
+  display: flex; flex-direction: column; gap: 12px; padding: 14px 24px 10px;
+}
+
+/* ---------- top bar ---------- */
+.presenter-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.presenter-title { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; }
+.presenter-icon { display: inline-flex; color: var(--semo-red); }
+.mode-badge {
+  font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 999px; color: #fff;
+}
+.mode-badge.attack { background: var(--red-deep); }
+.mode-badge.defense { background: var(--green); }
+.presenter-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.btn.exit { background: transparent; border: 1px solid var(--line); }
+
+/* ---------- the map, as big as the screen allows ---------- */
+.presenter-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.presenter-map { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.presenter .flight-map {
+  display: block; height: auto;
+  width: min(calc(100vw - 48px), calc((100vh - 230px) * 900 / 520));
+}
+.paused-badge {
+  position: absolute; top: 16px; right: 16px;
+  font-size: 20px; font-weight: 900; letter-spacing: 0.1em; color: #fff;
+  background: rgba(0, 0, 0, 0.7); padding: 8px 16px; border-radius: 10px; border: 2px solid #d29922;
+}
+
+/* ---------- big caption for the back row ---------- */
+.presenter-caption { text-align: center; padding: 10px 16px; border-radius: 12px; background: #1a1a1a; }
+.caption-message { margin: 0; font-size: 30px; font-weight: 800; line-height: 1.25; }
+.caption-stats { margin: 4px 0 0; font-size: 17px; color: var(--muted); }
+.caption-info .caption-message { color: #fff; }
+.caption-good { box-shadow: inset 0 0 0 2px var(--green); }
+.caption-good .caption-message { color: #7ee787; }
+.caption-bad { box-shadow: inset 0 0 0 2px var(--semo-red); }
+.caption-bad .caption-message { color: #ff8a9b; }
+
+/* ---------- keyboard hints ---------- */
+.presenter-keys { text-align: center; font-size: 13px; color: var(--muted); }
+.presenter-keys kbd {
+  font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text);
+  background: #262626; border: 1px solid #3a3a3a; border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px;
+}

@@ -1,0 +1,31 @@
+:root {
+  --semo-red: #c8102e;
+  --red-deep: #a50e26;
+  --red-active: #7d1a28;
+  --bg: #161616;
+  --sidebar: #1f1e1f;
+  --card: #232224;
+  --btn-dark: #2e2f35;
+  --line: #34333a;
+  --text: #ffffff;
+  --muted: #b9b7bd;
+  --green: #2ea043;
+
+  --font-body: 'Roboto', 'Segoe UI', system-ui, sans-serif;
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+
+#root { width: 100%; }
+
+h1, h2, h3 { margin: 0; font-weight: 700; }
+
+button { font: inherit; color: inherit; }
