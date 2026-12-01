@@ -51,14 +51,14 @@ export const gpsSpoofingBehavior: ScenarioBehavior = {
       run.detectedAt = run.tick;
       run.defenseActive = true;
       run.alert = false;
-      run.message = `Spoofing detected — GPS disagrees with IMU + camera by ${metres(run.offset).toFixed(0)} m`;
+      run.message = `Spoofing detected - GPS disagrees with IMU + camera by ${metres(run.offset).toFixed(0)} m`;
     } else if (caught) {
       shrinkDrag(run);
       if (run.tick - (run.detectedAt ?? 0) >= DETECTION_MESSAGE_TICKS) {
         run.message =
           metres(run.offset) > 0.5
-            ? 'GPS rejected — steering back using IMU + camera'
-            : 'Back on route — navigating without GPS';
+            ? 'GPS rejected - steering back using IMU + camera'
+            : 'Back on route - navigating without GPS';
       }
     } else if (spoofer.active) {
       const off = metres(run.offset);
@@ -66,9 +66,9 @@ export const gpsSpoofingBehavior: ScenarioBehavior = {
       run.message =
         off < 3
           ? 'GPS spoofer broadcasting fake satellite signals'
-          : `GPS says "on route" — drone is really ${off.toFixed(0)} m off course`;
+          : `GPS says "on route" - drone is really ${off.toFixed(0)} m off course`;
     } else {
-      run.message = 'On route — spraying the field';
+      run.message = 'On route - spraying the field';
     }
 
     run.truePos = { x: routePos.x + run.offset.x, y: routePos.y + run.offset.y };
@@ -78,8 +78,8 @@ export const gpsSpoofingBehavior: ScenarioBehavior = {
     finishIfArrived(
       run,
       run.mode === 'defense'
-        ? 'Arrived at the real B — spoofing defeated by sensor cross-check'
-        : `Drone reports "arrived at B" — it is really ${metres(run.offset).toFixed(0)} m away, spraying the wrong field`,
+        ? 'Arrived at the real B - spoofing defeated by sensor cross-check'
+        : `Drone reports "arrived at B" - it is really ${metres(run.offset).toFixed(0)} m away, spraying the wrong field`,
     );
   },
 };

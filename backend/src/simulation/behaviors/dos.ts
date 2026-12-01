@@ -33,14 +33,14 @@ function applyFlood(run: RunState): void {
   if (speed > 0) {
     run.message = 'Packet flood — flight controller overloaded, commands lagging';
   } else if (run.stallTicks < RTL_AT_TICKS) {
-    run.message = 'Drone frozen mid-air — not responding to commands';
+    run.message = 'Drone frozen mid-air - not responding to commands';
   } else {
-    run.message = 'Operator sent RETURN HOME — command never acknowledged';
+    run.message = 'Operator sent RETURN HOME - command never acknowledged';
   }
 
   if (run.stallTicks >= LANDING_AFTER_TICKS) {
     run.status = 'crashed';
-    run.message = 'Battery drained while hovering — forced landing mid-field';
+    run.message = 'Battery drained while hovering - forced landing mid-field';
     run.done = true;
   }
 }
@@ -50,7 +50,7 @@ function applyFiltering(run: RunState): void {
   run.defenseActive = true;
   run.latencyMs = 40 + Math.round(15 + 15 * Math.sin(run.tick));
   run.linkStrength = 100;
-  run.message = 'Rate limiting + MAVLink 2 signing — fake packets dropped';
+  run.message = 'Rate limiting + MAVLink 2 signing - fake packets dropped';
 }
 
 export const dosBehavior: ScenarioBehavior = {
@@ -66,7 +66,7 @@ export const dosBehavior: ScenarioBehavior = {
 
     if (!attacker.active) {
       flyAlongRoute(run);
-      run.message = 'On route — spraying the field';
+      run.message = 'On route - spraying the field';
     } else if (run.mode === 'defense') {
       applyFiltering(run);
     } else {
@@ -79,7 +79,7 @@ export const dosBehavior: ScenarioBehavior = {
     if (run.status === 'flying') {
       finishIfArrived(
         run,
-        run.mode === 'defense' ? 'Arrived at B — packet flood blocked' : 'Arrived at B',
+        run.mode === 'defense' ? 'Arrived at B - packet flood blocked' : 'Arrived at B',
       );
     }
   },

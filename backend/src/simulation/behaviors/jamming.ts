@@ -25,12 +25,12 @@ function signalStrength(dronePos: Point): number {
 function applyJamming(run: RunState, signal: number): void {
   run.linkStrength = signal;
   run.alert = signal < 60;
-  run.message = signal < 60 ? 'Jammer detected — control signal fading' : 'Jammer active nearby';
+  run.message = signal < 60 ? 'Jammer detected - control signal fading' : 'Jammer active nearby';
 
   if (signal < LOST_BELOW) {
     run.status = 'lost';
     run.linkStrength = 0;
-    run.message = 'SIGNAL LOST — drone is off the radar';
+    run.message = 'SIGNAL LOST - drone is off the radar';
     const ahead = pointOnRoute(run.progress + 0.02);
     const len = distance(run.truePos, ahead) || 1;
     run.drift = {
@@ -50,7 +50,7 @@ function driftUncontrolled(run: RunState): void {
 
   if (run.lostTicks >= CRASH_AFTER_TICKS) {
     run.status = 'crashed';
-    run.message = 'Drone came down outside the field — mission failed';
+    run.message = 'Drone came down outside the field - mission failed';
     run.done = true;
   }
 }
@@ -59,11 +59,11 @@ function applyFrequencyHopping(run: RunState, signal: number): void {
   if (signal < HOP_FLOOR) {
     run.defenseActive = true;
     run.linkStrength = HOP_FLOOR + 5 * Math.sin(run.tick);
-    run.message = 'Frequency hopping — moving to channels the jammer cannot reach';
+    run.message = 'Frequency hopping - moving to channels the jammer cannot reach';
   } else {
     run.defenseActive = false;
     run.linkStrength = signal;
-    run.message = signal < 100 ? 'Jammer active nearby — link holding' : 'On route — spraying the field';
+    run.message = signal < 100 ? 'Jammer active nearby - link holding' : 'On route - spraying the field';
   }
 }
 
@@ -98,7 +98,7 @@ export const jammingBehavior: ScenarioBehavior = {
     if (run.status === 'flying') {
       finishIfArrived(
         run,
-        run.mode === 'defense' ? 'Arrived at B — jamming defeated by frequency hopping' : 'Arrived at B',
+        run.mode === 'defense' ? 'Arrived at B - jamming defeated by frequency hopping' : 'Arrived at B',
       );
     }
   },
